@@ -2,10 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Brewlang is a markup language for coffee brewing recipes (`.brew` files). This repo is an npm workspace with two packages:
+Brewlang is a markup language for coffee brewing recipes (`.brew` files). This repo is an npm workspace with three packages:
 
 - `packages/brewlang` — the TypeScript library that lexes, parses, checks, formats, scales, converts and exports recipes as JSON, plus a small `brewlang` CLI. No runtime dependencies.
 - `packages/render` — `@brewlang/render`: recipe cards as HTML (`render`, `describe`, `toHtml`), the `<brew-recipe>` element and `brew.css`. Depends on `brewlang` only.
+- `packages/highlight` — `@brewlang/highlight`: syntax highlighting for web pages, from the lexer (`spans`, `toHtml`, `highlightAll`) and `brew-highlight.css`. Its build also bundles `cdn/` with esbuild (lexer inlined); `cdn/` is committed so jsDelivr serves it from a git tag (`cdn.jsdelivr.net/gh/brewlang/brewlang@<tag>/packages/highlight/cdn/…`). Rebuild and commit `cdn/` before tagging. Classes (`brew-tok-<role>`) and `--brew-tok-*` variables are a public contract.
 
 `examples/` (real recipes) stays at the root: the tests of both packages and the playground (`../playground`) read it.
 
@@ -18,7 +19,7 @@ The documentation lives in the site repo, `../brewlang.github.io` (Astro + Starl
 From the root:
 
 - `npm install` — links the workspaces (`node_modules/brewlang` → `packages/brewlang`)
-- `npm test` — every package's tests, once; `npm run build` — brewlang, then render; `npm run typecheck` — both
+- `npm test` — every package's tests, once; `npm run build` — brewlang, then render, then highlight; `npm run typecheck` — all three
 
 In `packages/brewlang` (paths below are relative to it):
 
@@ -29,7 +30,7 @@ In `packages/brewlang` (paths below are relative to it):
 - `node dist/cli/main.js scale --dose 25g|--water 400g <file.brew>` — prints the scaled recipe; diagnostics go to stderr
 - `node dist/cli/main.js json <file.brew>` — prints the recipe as JSON; diagnostics go to stderr
 
-`@brewlang/render` imports `brewlang` through its `dist/`: build brewlang before testing or building render.
+`@brewlang/render` and `@brewlang/highlight` import `brewlang` through its `dist/`: build brewlang before testing or building them.
 
 ## Language spec
 

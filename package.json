@@ -1,15 +1,16 @@
 {
   "name": "brewlang-monorepo",
   "private": true,
-  "description": "Brewlang, a markup language for coffee brewing recipes: the language and its renderer",
+  "description": "Brewlang, a markup language for coffee brewing recipes: the language, its renderer and its highlighter",
   "type": "module",
   "workspaces": [
     "packages/brewlang",
-    "packages/render"
+    "packages/render",
+    "packages/highlight"
   ],
   "scripts": {
-    "build": "npm run build -w brewlang && npm run build -w @brewlang/render",
-    "test": "npm run test -w brewlang -- --run && npm run test -w @brewlang/render -- --run",
+    "build": "npm run build -w brewlang && npm run build -w @brewlang/render && npm run build -w @brewlang/highlight",
+    "test": "npm run test -w brewlang -- --run && npm run test -w @brewlang/render -- --run && npm run test -w @brewlang/highlight -- --run",
     "typecheck": "npm run typecheck --workspaces"
   },
   "license": "MIT",
