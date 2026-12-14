@@ -1,0 +1,74 @@
+/* Brewlang syntax colors, the same as brewlang.github.io and the playground.
+   Override any color from an ancestor: --brew-tok-amount, --brew-tok-time, ...
+   Light by default, since only the page knows its background: data-brew-theme="dark" on the block or an
+   ancestor turns the dark colors on, data-brew-theme="auto" follows prefers-color-scheme. */
+
+.brew-code {
+  --brew-tok-c-brewer: var(--brew-tok-brewer, #a5242e);
+  --brew-tok-c-amount: var(--brew-tok-amount, #17795e);
+  --brew-tok-c-temp: var(--brew-tok-temp, #17795e);
+  --brew-tok-c-time: var(--brew-tok-time, #9a6100);
+  --brew-tok-c-dur: var(--brew-tok-dur, #3f8c77);
+  --brew-tok-c-qual: var(--brew-tok-qual, #3d6584);
+  --brew-tok-c-grind: var(--brew-tok-grind, #3d6584);
+  --brew-tok-c-action: var(--brew-tok-action, #6b3fc4);
+  --brew-tok-c-kw: var(--brew-tok-kw, #b4471b);
+  --brew-tok-c-comment: var(--brew-tok-comment, #7d7366);
+  --brew-tok-c-punct: var(--brew-tok-punct, #a39c90);
+  --brew-tok-c-fmkey: var(--brew-tok-fmkey, #7a7064);
+  --brew-tok-c-fmval: var(--brew-tok-fmval, #8a5a12);
+  --brew-tok-c-error: var(--brew-tok-error, #c8336a);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-brew-theme="auto"] .brew-code,
+  .brew-code[data-brew-theme="auto"] {
+    --brew-tok-c-brewer: var(--brew-tok-brewer, #dd5862);
+    --brew-tok-c-amount: var(--brew-tok-amount, #8fd8c0);
+    --brew-tok-c-temp: var(--brew-tok-temp, #8fd8c0);
+    --brew-tok-c-time: var(--brew-tok-time, #f5c451);
+    --brew-tok-c-dur: var(--brew-tok-dur, #6fb8a3);
+    --brew-tok-c-qual: var(--brew-tok-qual, #a9c3dd);
+    --brew-tok-c-grind: var(--brew-tok-grind, #a9c3dd);
+    --brew-tok-c-action: var(--brew-tok-action, #c9a8ff);
+    --brew-tok-c-kw: var(--brew-tok-kw, #ff9c73);
+    --brew-tok-c-comment: var(--brew-tok-comment, #847a6d);
+    --brew-tok-c-punct: var(--brew-tok-punct, #6e665b);
+    --brew-tok-c-fmkey: var(--brew-tok-fmkey, #9c9282);
+    --brew-tok-c-fmval: var(--brew-tok-fmval, #e9d5a8);
+    --brew-tok-c-error: var(--brew-tok-error, #ff5c93);
+  }
+}
+
+[data-brew-theme="dark"] .brew-code,
+.brew-code[data-brew-theme="dark"] {
+  --brew-tok-c-brewer: var(--brew-tok-brewer, #dd5862);
+  --brew-tok-c-amount: var(--brew-tok-amount, #8fd8c0);
+  --brew-tok-c-temp: var(--brew-tok-temp, #8fd8c0);
+  --brew-tok-c-time: var(--brew-tok-time, #f5c451);
+  --brew-tok-c-dur: var(--brew-tok-dur, #6fb8a3);
+  --brew-tok-c-qual: var(--brew-tok-qual, #a9c3dd);
+  --brew-tok-c-grind: var(--brew-tok-grind, #a9c3dd);
+  --brew-tok-c-action: var(--brew-tok-action, #c9a8ff);
+  --brew-tok-c-kw: var(--brew-tok-kw, #ff9c73);
+  --brew-tok-c-comment: var(--brew-tok-comment, #847a6d);
+  --brew-tok-c-punct: var(--brew-tok-punct, #6e665b);
+  --brew-tok-c-fmkey: var(--brew-tok-fmkey, #9c9282);
+  --brew-tok-c-fmval: var(--brew-tok-fmval, #e9d5a8);
+  --brew-tok-c-error: var(--brew-tok-error, #ff5c93);
+}
+
+.brew-tok-brewer { color: var(--brew-tok-c-brewer); font-weight: 600; }
+.brew-tok-amount { color: var(--brew-tok-c-amount); }
+.brew-tok-temp { color: var(--brew-tok-c-temp); }
+.brew-tok-time { color: var(--brew-tok-c-time); }
+.brew-tok-dur { color: var(--brew-tok-c-dur); }
+.brew-tok-qual { color: var(--brew-tok-c-qual); }
+.brew-tok-grind { color: var(--brew-tok-c-grind); }
+.brew-tok-action { color: var(--brew-tok-c-action); }
+.brew-tok-kw { color: var(--brew-tok-c-kw); font-weight: 600; }
+.brew-tok-comment { color: var(--brew-tok-c-comment); font-style: italic; }
+.brew-tok-punct { color: var(--brew-tok-c-punct); }
+.brew-tok-fmkey { color: var(--brew-tok-c-fmkey); }
+.brew-tok-fmval { color: var(--brew-tok-c-fmval); }
+.brew-tok-error { color: var(--brew-tok-c-error); text-decoration: underline wavy; }

@@ -1,0 +1,40 @@
+{
+  "name": "@brewlang/highlight",
+  "version": "0.0.1",
+  "description": "Brewlang syntax highlighting for web pages, colored by the brewlang lexer",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./brew-highlight.css": "./brew-highlight.css"
+  },
+  "files": [
+    "dist",
+    "cdn",
+    "brew-highlight.css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle.mjs",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brewlang/brewlang.git",
+    "directory": "packages/highlight"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "brewlang": "0.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
